@@ -1,4 +1,27 @@
-
+from service import GraphService
+from service import PathRequest
+from constants import *
 
 if __name__ == "__main__":
-    print()
+    path_requests = [
+        PathRequest(
+            file_path="data/nodes.csv",
+            solver_name=DIJKSTRA_SOLVER,
+            start_node="1",
+            end_node="4",
+            separator=";",
+            title="Graph 1"
+        ),
+        PathRequest(
+            file_path="data/nodes2.csv",
+            solver_name=DIJKSTRA_SOLVER,
+            start_node="1",
+            end_node="5",
+            separator=";",
+            title="Graph 2"
+        )
+    ]
+
+    graph_service = GraphService(path_requests)
+    graph_service.load()
+    graph_service.visualize()

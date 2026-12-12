@@ -8,11 +8,11 @@ from constants import *
 
 
 class GraphVisualizer:
-    def __init__(self, cols: int | None = None, subplot_size: tuple[float, float] = (6.0, 5.0)):
+    def __init__(self, cols: int | None, subplot_size: tuple[float, float] | None):
         self.cols = cols
         self.subplot_size = subplot_size
 
-    def visualize(self, items: Sequence[tuple]) -> None:
+    def visualize(self, items: Sequence[Sequence]) -> None:
         if not items:
             return
 
@@ -80,7 +80,7 @@ class GraphVisualizer:
         edge_widths = [DIRECTED_WIDTH if self._is_highlighted(u, v, is_directed, path_edges) else UNDIRECTED_WIDTH for u, v in G.edges()]
 
         nx.draw_networkx_nodes(G, pos, ax=ax, node_color=node_colors, node_size=NODE_SIZE)
-        nx.draw_networkx_labels(G, pos, ax=ax, font_size=NODE_SIZE // 100, font_weight="bold")
+        nx.draw_networkx_labels(G, pos, ax=ax, font_size=int(NODE_SIZE * 0.025), font_weight="bold")
 
         edge_kwargs = {}
         if is_directed:
