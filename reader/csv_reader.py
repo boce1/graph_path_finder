@@ -23,8 +23,6 @@ class CSVReader(BaseReader):
                         continue
 
                     weight = float(cell)
-                    if weight < 0:
-                        raise ValueError(f"Negative weight found in row {row_idx + 2}, col {col_idx + 1}: {weight}")
 
                     neighbor_node = self.get_or_create_node(header[col_idx])
                     node.add_edge(neighbor_node, weight)

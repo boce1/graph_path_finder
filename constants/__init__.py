@@ -14,3 +14,25 @@ UNDIRECTED_WIDTH = 1.2
 NODE_SIZE = 300
 
 ARROW_SIZE = 20
+
+SUPPORTED_IMAGE_FORMATS = (
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".jpe",
+    ".jp2",
+    ".webp",
+    ".bmp",
+    ".dib",
+    ".tif",
+    ".tiff",
+    ".pbm",
+    ".pgm",
+    ".ppm",
+    ".pxm",
+    ".pnm",
+    ".sr",
+    ".ras",
+    ".hdr",
+    ".pic",
+)
