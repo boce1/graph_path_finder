@@ -3,16 +3,10 @@ import heapq
 
 class DijkstraSolver(BaseSolver):
     def solve(self, graph, start_node_name, end_node_name):
-        start_node = None
-        end_node = None
-        for node in graph:
-            if node.value == start_node_name:
-                start_node = node
-            if node.value == end_node_name:
-                end_node = node
+        if self.are_weights_negative(graph):
+            raise ValueError("Graph contains negative weights, Dijkstra's algorithm cannot be applied.")
 
-        if start_node is None or end_node is None:
-            raise ValueError("Start or end node not found in the graph.")
+        start_node, end_node = self.find_start_and_end_nodes(graph, start_node_name, end_node_name)
 
         priority_q = []
 

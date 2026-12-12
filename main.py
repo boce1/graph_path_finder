@@ -13,10 +13,10 @@ if __name__ == "__main__":
             title="Graph 1"
         ),
         PathRequest(
-            file_path="data/nodes2.csv",
-            solver_name=DIJKSTRA_SOLVER,
+            file_path="data/nodes.csv",
+            solver_name=BELLMAN_FORMD_SOLVER,
             start_node="1",
-            end_node="5",
+            end_node="4",
             separator=";",
             title="Graph 2"
         )
