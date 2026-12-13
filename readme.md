@@ -1,3 +1,9 @@
+# Graph Path Finder
+
+A Python shortest-path solver and visualizer implementing **Dijkstra** and **Bellman-Ford** algorithms, supporting CSV and OCR-based image table parsing with an interactive **Streamlit** web interface.
+
+---
+
 ## 1. Prerequisites
 
 Ensure Python 3 is installed and accessible from your terminal:
@@ -5,6 +11,8 @@ Ensure Python 3 is installed and accessible from your terminal:
 ```bash
 python3 --version
 ```
+
+*(Note: If you are parsing table images via OCR, ensure **Tesseract OCR** is also installed on your system and available in your `PATH`.)*
 
 ---
 
@@ -18,17 +26,17 @@ python3 -m venv venv
 ```
 
 ### Activate the Environment
-Before installing packages or running code, activate the environment so your terminal uses the isolated Python interpreter:
+Before installing packages or running the app, activate the environment so your terminal uses the isolated Python interpreter:
 
-* **Linux / macOS:**
+- **Linux / macOS:**
   ```bash
   source venv/bin/activate
   ```
-* **Windows (Command Prompt):**
+- **Windows (Command Prompt):**
   ```cmd
   venv\Scripts\activate.bat
   ```
-* **Windows (PowerShell):**
+- **Windows (PowerShell):**
   ```powershell
   venv\Scripts\Activate.ps1
   ```
@@ -36,90 +44,36 @@ Before installing packages or running code, activate the environment so your ter
 *(Verification: Your terminal prompt should now display `(venv)` at the beginning of the line.)*
 
 ### Install Dependencies
-With `(venv)` active, install the project's required packages:
+With `(venv)` active, upgrade `pip` and install the project's required packages (including `streamlit`):
 
 ```bash
-# Upgrade pip first (recommended)
 pip install --upgrade pip
-
-# Install from an existing requirements.txt
 pip install -r requirements.txt
 ```
 
-### Set up 
-With `(venv)` active, install the project's required packages:
+---
+
+
+## 3. Running the GUI
+
+With `(venv)` activated in your project root directory, launch the Streamlit web interface:
 
 ```bash
-# Upgrade pip first (recommended)
-pip install --upgrade pip
-
-# Install from an existing requirements.txt
-pip install -r requirements.txt
-
----
-
-## 3. Expected Project Layout
-
-Ensure your directory structure matches the following layout so relative paths like `"data/image.png"` resolve properly:
-
-```text
-project_root/
-├── venv/
-├── data/
-│   └── image.png
-├── main.py
-└── requirements.txt
+python3 main.py
 ```
 
----
+Once started, Streamlit will automatically open the application in your default browser (typically at `http://localhost:8501`).
 
-## 4. Configuring `main.py`
+### Using the Interface
 
-Your `main.py` serves as the entry point of the application. It defines a list of `PathRequest` objects and passes them into `GraphService` to load the graph data and render visualizations.
+Each row in the GUI corresponds to a `PathRequest` configuration:
 
-### `main.py` Example
+- **File**: Upload or select the input graph file (e.g., `.png`/`.jpg` table image or `.csv` adjacency/edge table).
+- **Separator**: Delimiter used when parsing CSV files (e.g., `;` or `,`).
+- **Solver**: Select the shortest-path algorithm (`Dijkstra` or `Bellman-Ford`).
+- **Start / End**: Enter the source and target node identifiers (e.g., `1` and `6`).
+- **Title**: Custom title displayed on the rendered graph visualization.
+- **Add / Remove Rows**: Add multiple rows to compare algorithms or run batch pathfinding requests side-by-side, or click the delete button (`🗑️`) on any row to remove it.
 
-```python
-from your_package.models import PathRequest
-from your_package.services import GraphService
-from your_package.constants import DIJKSTRA_SOLVER, BELLMAN_FORMD_SOLVER  # Match your constant's exact spelling
 
-if __name__ == "__main__":
-    # 1. Define pathfinding requests
-    path_requests = [
-        PathRequest(
-            file_path="data/image.png",
-            solver_name=DIJKSTRA_SOLVER,
-            start_node="1",
-            end_node="6",
-            separator=";",
-            title="Dijkstra's Algorithm"
-        ),
-        PathRequest(
-            file_path="data/image.png",
-            solver_name=BELLMAN_FORMD_SOLVER,
-            start_node="1",
-            end_node="6",
-            separator=";",
-            title="Bellman-Ford Algorithm"
-        )
-    ]
-
-    # 2. Initialize, load graph data, and render visualizations
-    graph_service = GraphService(path_requests)
-    graph_service.load()
-    graph_service.visualize()
-```
-
-### `PathRequest` Parameter Breakdown
-
-* **`file_path`**: Path to the input file (e.g., `"data/image.png"` or `"data/graph.csv"`) relative to the project root.
-* **`solver_name`**: Constant specifying the shortest-path algorithm (`DIJKSTRA_SOLVER` or `BELLMAN_FORMD_SOLVER`).
-* **`start_node` / `end_node`**: Source and target node identifiers as strings (`"1"`, `"6"`).
-* **`separator`**: Delimiter used when parsing tabular/CSV structures (`";"`).
-* **`title`**: Label displayed on the generated graph plot.
-
-*(Note: Python does not require trailing semicolons `;` at the end of statements such as `graph_service.visualize()`, and double-check the spelling of `BELLMAN_FORMD_SOLVER` against your constants module.)*
-
----
-
+![screenshot](./data/gui_screen.png)

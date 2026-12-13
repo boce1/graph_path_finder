@@ -22,13 +22,16 @@ class GraphService:
         columns: int | None = None,
         subplot_size: tuple[float, float] = (6.0, 5.0),
     ):
-        if self._initialized:
-            return
+        if not self._initialized:
+            self.visualizer = GraphVisualizer(cols=columns, subplot_size=subplot_size)
+            self.items: list[tuple] = []
+            self.path_requests: list[PathRequest] = []
+            self._initialized = True
 
+        # Always update requests & visualizer settings when passed
+        if path_requests is not None:
+            self.path_requests = list(path_requests)
         self.visualizer = GraphVisualizer(cols=columns, subplot_size=subplot_size)
-        self.items: list[tuple] = []
-        self.path_requests = list(path_requests) if path_requests else []
-        self._initialized = True
 
     def load(self):
         self.items.clear()
